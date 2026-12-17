@@ -70,7 +70,7 @@ public class Principal {
 		// llamamos a los modulos 
 		
 		modulo1.rutaDeAprendizaje(Alumno1.getNivelConocimiento(),sc);
-		modulo1.retos(Alumno1.getNivelConocimiento());
+		modulo1.analogias(Alumno1.getNivelConocimiento());
 		
 		
 		 // para ingresar con scanner variables tipo char no nos sirve el primer codigo usamos el siguiente 

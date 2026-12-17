@@ -36,135 +36,219 @@ public class Modulo_Academico {
 	// METODOS
 	public void rutaDeAprendizaje(String nivelEstudiante, Scanner sc) {
 
-		System.out.println("\n===== Iniciando Ruta de aprendizaje CodeQuest====");
-		System.out.println("");
-		System.out.println("Modulo Actual: " + this.tituloModulo);
+		System.out.println("\n==================== Iniciando Ruta de aprendizaje CodeQuest =====================");
+	    System.out.println("Modulo Actual: " + this.tituloModulo);
+	    System.out.println();
 
-		switch (nivelEstudiante) {
-		case "Principiante":
-			System.out.println("Cargando el Modulo De nivel Basico.........");
-			System.out.println("");
-			System.out.println("Temas a evaluar: Preguntas teoricas definición de variables, arreglos, modos de impresión de texto y el uso del Scanner.");
+	    Reto[] retosBasicos;
 
-			Reto_Teorico[] retosBasicos = {
-				new Reto_Teorico("B-01", "int edad = 18;", "¿Qué representa esta definición de variable?",
-					new String[]{"Declara un entero e inicializa su valor", "Crea un arreglo de 18 posiciones", "Lee un número desde teclado"}, 'A', false),
-				new Reto_Teorico("B-02", "double precio; // sin asignar valor", "¿Qué describe mejor el estado de esta variable?",
-					new String[]{"Ya está inicializada en 0.0 por el usuario", "Está declarada, pero aún no inicializada", "Es una constante que no puede cambiar"}, 'B', false),
-				new Reto_Teorico("B-03", "boolean esEstudiante = true;", "¿Qué tipo de dato es y qué almacena?",
-					new String[]{"Texto con la palabra true", "Decimal de precisión simple", "Valor lógico verdadero o falso"}, 'C', false),
-				new Reto_Teorico("B-04", "int[] notas = new int[5];", "¿Qué representa esta estructura en Java?",
-					new String[]{"Un arreglo para 5 enteros (índices 0 a 4)", "Una variable simple que vale 5", "Un método para imprimir 5 veces"}, 'A', false),
-				new Reto_Teorico("B-05", "String[] dias = {\"Lun\", \"Mar\", \"Mie\"};", "¿Cuál es el índice del primer elemento del arreglo?",
-					new String[]{"Índice 1", "Índice 0", "Índice 3"}, 'B', false),
-				new Reto_Teorico("B-06", "notas[2] = 10;", "¿Qué ocurre con esta instrucción sobre el arreglo?",
-					new String[]{"Borra las demás posiciones del arreglo", "Cambia el tamaño total del arreglo a 2", "Asigna el valor 10 en la tercera posición"}, 'C', false),
-				new Reto_Teorico("B-07", "System.out.print(\"Hola \");", "¿Cómo se comporta este modo de impresión?",
-					new String[]{"Imprime y deja el cursor en la misma línea", "Imprime y añade un salto de línea automático", "Limpia la consola antes de mostrar texto"}, 'A', false),
-				new Reto_Teorico("B-08", "System.out.println(\"Línea 1\\nLínea 2\");", "¿Qué efecto produce el salto de línea en la salida?",
-					new String[]{"Imprime todo pegado en una sola línea", "Separa el texto en distintas líneas", "Convierte el texto en un arreglo de caracteres"}, 'B', false),
-				new Reto_Teorico("B-09", "Scanner sc = new Scanner(System.in);", "¿Para qué se utiliza este objeto en consola?",
-					new String[]{"Para mostrar mensajes con colores", "Para crear arreglos dinámicos", "Para leer datos ingresados por el usuario"}, 'C', false),
-				new Reto_Teorico("B-10", "int dato = sc.nextInt();", "¿Qué hace esta llamada con Scanner?",
-					new String[]{"Lee un número entero ingresado por teclado", "Lee una oración completa con espacios", "Cierra el flujo de entrada del programa"}, 'A', false)
-			};
+	    switch (nivelEstudiante) {
+	        case "Principiante":
+	            System.out.println("Cargando el Modulo De nivel Basico.........");
+	            System.out.println("Temas a evaluar: Conceptos básicos de variables, arreglos, impresión en consola y Scanner.\n");
 
-			char[] respuestasUsuario = new char[retosBasicos.length];
+	            retosBasicos = new Reto[] {
+	                new Retos_teoricos("B-01", "¿Qué es una variable en programación?", false,
+	                    new String[]{
+	                        "Un espacio en memoria que almacena un dato que puede cambiar",
+	                        "Un comando exclusivo para mostrar mensajes en pantalla",
+	                        "Una regla que impide ejecutar un programa dos veces"
+	                    }, "A"),
+	                new Retos_teoricos("B-02", "¿Cuál es la diferencia entre declarar e inicializar una variable?", false,
+	                    new String[]{
+	                        "No existe ninguna diferencia, significan lo mismo",
+	                        "Declarar define su tipo y nombre; inicializar le asigna su primer valor",
+	                        "Inicializar borra la variable de la memoria"
+	                    }, "B"),
+	                new Retos_teoricos("B-03", "¿Qué tipo de dato se utiliza para representar únicamente valores de verdadero o falso?", false,
+	                    new String[]{
+	                        "Texto (String)",
+	                        "Entero (int)",
+	                        "Lógico o booleano (boolean)"
+	                    }, "C"),
+	                new Retos_teoricos("B-04", "¿Qué es un arreglo (vector) en Java?", false,
+	                    new String[]{
+	                        "Una estructura que agrupa varios elementos del mismo tipo en posiciones consecutivas",
+	                        "Una variable que solo puede guardar un número negativo",
+	                        "Un bucle que se repite de forma infinita"
+	                    }, "A"),
+	                new Retos_teoricos("B-05", "En Java, ¿en qué número de índice comienza siempre el primer elemento de un arreglo?", false,
+	                    new String[]{
+	                        "En el índice 1",
+	                        "En el índice 0",
+	                        "En el índice -1"
+	                    }, "B"),
+	                new Retos_teoricos("B-06", "¿Qué ocurre si intentas acceder a una posición que no existe dentro de un arreglo?", false,
+	                    new String[]{
+	                        "Java crea automáticamente nuevas posiciones vacías",
+	                        "El programa ignora la línea y continúa normal",
+	                        "Se produce un error en tiempo de ejecución por índice fuera de límites"
+	                    }, "C"),
+	                new Retos_teoricos("B-07", "¿Cuál es la diferencia principal entre imprimir con print y con println?", false,
+	                    new String[]{
+	                        "print mantiene el cursor en la misma línea; println hace un salto de línea al final",
+	                        "print solo acepta números; println solo acepta texto",
+	                        "println borra la consola antes de escribir"
+	                    }, "A"),
+	                new Retos_teoricos("B-08", "¿Para qué sirve la clase Scanner en un programa de consola en Java?", false,
+	                    new String[]{
+	                        "Para dibujar gráficos e imágenes en pantalla",
+	                        "Para leer los datos que el usuario ingresa por teclado",
+	                        "Para corregir errores de sintaxis automáticamente"
+	                    }, "B"),
+	                new Retos_teoricos("B-09", "¿Por qué es recomendable limpiar el buffer del Scanner después de leer un número si luego se leerá texto?", false,
+	                    new String[]{
+	                        "Porque si no se limpia, Java cierra el teclado",
+	                        "Porque los números ocupan el doble de memoria que el texto",
+	                        "Porque queda un salto de línea pendiente que puede hacer que la siguiente lectura se salte"
+	                    }, "C"),
+	                new Retos_teoricos("B-10", "¿Qué característica define a un algoritmo bien diseñado?", false,
+	                    new String[]{
+	                        "Es claro, ordenado y tiene un número finito de pasos para resolver un problema",
+	                        "Siempre debe tener al menos cien líneas de código",
+	                        "Solo funciona en una computadora específica"
+	                    }, "A")
+	            };
+	            String[] respuestasBasicos = new String[retosBasicos.length];
 
-			for (int i = 0; i < retosBasicos.length; i++) {
-				retosBasicos[i].mostrarPregunta();
-				System.out.println("Tu respuesta (A, B o C): ");
-				respuestasUsuario[i] = Character.toUpperCase(sc.next().charAt(0));
-				if (sc.hasNextLine()) {
-					sc.nextLine();
-				}
-				System.out.println();
-			}
-			break;
+	            for (int i = 0; i < retosBasicos.length; i++) {
+	                retosBasicos[i].crearPregunta();
+	                retosBasicos[i].presentarPregunta();
+	                retosBasicos[i].analogiaPorPregunta();
+	                System.out.println("Por favor ingrese su respuesta: ");
+	                respuestasBasicos[i] = sc.nextLine().trim();
+	                
+	                System.out.println();
+	            }
+	            break;
 
-		case "Intermedio":
-			System.out.println("Cargando el Modulo De nivel Intermedio.........");
-			System.out.println("");
-			System.out.println("Temas a evaluar: Preguntas teoricas uso de condicionales (if, switch) y lazos repetitivos (while, for, do-while) . ");
+	            // Caso Intermedio ============================================================================================================================
+	        case "Intermedio":
+	            System.out.println("Cargando el Modulo De nivel Intermedio.........");
+	            System.out.println("Temas a evaluar: Condicionales, bucles (5 retos teóricos) y completación/lógica de código (5 retos prácticos).\n");
 
-			Reto_Teorico[] retosIntermedio = {
-				new Reto_Teorico("I-01", "if (x > 0 && x < 10)", "¿Cuándo se evalúa como verdadera esta condición compuesta?",
-					new String[]{"Cuando x está estrictamente entre 0 y 10", "Cuando x es menor que 0 o mayor que 10", "Solo cuando x vale 10"}, 'A', false),
-				new Reto_Teorico("I-02", "switch (dia) { case 1: case 2: System.out.println(\"Inicio\"); break; }", "¿Qué ocurre si dia vale 2?",
-					new String[]{"No imprime nada", "Imprime \"Inicio\" por agrupación de casos", "Lanza error de compilación"}, 'B', false),
-				new Reto_Teorico("I-03", "int i = 5; while (i > 0) { i -= 2; }", "¿Qué valores toma i en cada iteración?",
-					new String[]{"5, 4, 3, 2, 1", "0, 2, 4", "5, 3, 1"}, 'C', false),
-				new Reto_Teorico("I-04", "if (n % 2 == 0) ... else if (n > 0) ...", "Si n = 4, ¿qué ramas se ejecutan?",
-					new String[]{"Solo la rama if", "Ambas: if y else if", "Ninguna, va al else final"}, 'A', false),
-				new Reto_Teorico("I-05", "do { x++; } while (x < 0);", "Si x inicia en 5, ¿cuántas veces se ejecuta el bloque?",
-					new String[]{"0 veces", "1 vez", "5 veces"}, 'B', false),
-				new Reto_Teorico("I-06", "for (int i = 0; i < 5; i++) { if (i == 2) continue; System.out.print(i); }", "¿Qué se imprime en consola?",
-					new String[]{"01234", "01345", "0134"}, 'C', false),
-				new Reto_Teorico("I-07", "switch (opcion) { case \"A\": ... break; default: ... }", "¿Cuándo se ejecuta el bloque default?",
-					new String[]{"Cuando opcion no coincide con ningún case", "Siempre al final de cada ejecución", "Solo si opcion es null"}, 'A', false),
-				new Reto_Teorico("I-08", "for (int i = 10; i > 10; i--)", "¿Cuántas iteraciones realiza este bucle?",
-					new String[]{"10 iteraciones", "0 iteraciones", "Infinitas iteraciones"}, 'B', false),
-				new Reto_Teorico("I-09", "while (activo) { if (contador == 3) break; contador++; }", "¿Qué provoca la instrucción break dentro del while?",
-					new String[]{"Reinicia contador a 0", "Salta solo a la siguiente vuelta", "Termina el bucle while de inmediato"}, 'C', false),
-				new Reto_Teorico("I-10", "for (int f = 0; f < 2; f++) { for (int c = 0; c < 3; c++) { total++; } }", "Si total empieza en 0, ¿cuánto vale total al finalizar?",
-					new String[]{"6", "5", "2"}, 'A', false)
-			};
+	            Reto[] retosIntermedio;
+	            retosIntermedio = new Reto[] {
+	                // 5 Retos teóricos
+	                new Retos_teoricos("I-T01", "¿Cuándo se evalúa como verdadera una condición compuesta con el operador lógico &&?", false,
+	                    new String[]{
+	                        "Cuando todas las subcondiciones unidas por && son verdaderas",
+	                        "Cuando al menos una de las condiciones es verdadera",
+	                        "Únicamente cuando la primera condición es falsa"
+	                    }, "A"),
+	                new Retos_teoricos("I-T02", "En una estructura switch, ¿qué ventaja tiene agrupar varios case consecutivos sin break entre ellos?", false,
+	                    new String[]{
+	                        "Permite que distintos valores ejecuten un mismo bloque de instrucciones",
+	                        "Evita que el programa evalúe la condición del switch",
+	                        "Convierte automáticamente valores enteros en cadenas de texto"
+	                    }, "A"),
+	                new Retos_teoricos("I-T03", "¿Cuál es la diferencia fundamental entre un bucle while y un bucle do-while?", false,
+	                    new String[]{
+	                        "El bucle while solo funciona con números y do-while solo con arreglos",
+	                        "do-while evalúa la condición al final, garantizando al menos una ejecución",
+	                        "El bucle while no permite actualizar variables dentro del ciclo"
+	                    }, "B"),
+	                new Retos_teoricos("I-T04", "Dentro de un bucle, ¿qué efecto tiene la instrucción continue frente a break?", false,
+	                    new String[]{
+	                        "continue termina todo el bucle y break salta a la siguiente iteración",
+	                        "Ambas detienen el programa por completo",
+	                        "continue salta a la siguiente iteración del bucle y break corta el bucle"
+	                    }, "C"),
+	                new Retos_teoricos("I-T05", "En una estructura if / else if / else, ¿cuándo se ejecuta el bloque else final?", false,
+	                    new String[]{
+	                        "Cuando ninguna de las condiciones anteriores (if ni else if) se cumple",
+	                        "Siempre al terminar de ejecutar un if verdadero",
+	                        "Solo cuando la variable evaluada vale cero"
+	                    }, "A"),
 
-			respuestasUsuario = new char[retosIntermedio.length];
+	                // 5 Retos prácticos
+	                new Retos_Practicos("I-P01", "Completa el operador para que 'i' disminuya de 2 en 2 (valores: 5, 3, 1).", false,
+	                    "int i = 5; while (i > 0) { i [COMPLETAR] 2; }", "-="),
+	                new Retos_Practicos("I-P02", "Si 'x' inicia en 5 y quieres que el bloque se ejecute 1 vez, ¿qué condición falsa puedes poner?", false,
+	                    "do { x++; } while ([COMPLETAR]);", "x < 0"),
+	                new Retos_Practicos("I-P03", "Completa la palabra clave para omitir el valor 2 e imprimir 0134.", false,
+	                    "for (int i = 0; i < 5; i++) { if (i == 2) [COMPLETAR]; System.out.print(i); }", "continue"),
+	                new Retos_Practicos("I-P04", "Completa la instrucción para detener el bucle cuando 'contador' llegue a 3.", false,
+	                    "while (activo) { if (contador == 3) [COMPLETAR]; contador++; }", "break"),
+	                new Retos_Practicos("I-P05", "Si 'total' empieza en 0 al iniciar los bucles anidados, ¿qué valor tendrá al terminar?", false,
+	                    "for (int f = 0; f < 2; f++) { for (int c = 0; c < 3; c++) { total++; } }", "6")
+	            };
+	            
+	            String[] respuestasIntermedio = new String[retosIntermedio.length];
 
-			for (int i = 0; i < retosIntermedio.length; i++) {
-				retosIntermedio[i].mostrarPregunta();
-				System.out.println("Por favor ingrese su respuesta en letras MAYUSCULAS: ");
-				respuestasUsuario[i] = Character.toUpperCase(sc.next().charAt(0));
-				if (sc.hasNextLine()) {
-					sc.nextLine();
-				}
-			}
-			break;
+	            for (int i = 0; i < retosIntermedio.length; i++) {
+	                retosIntermedio[i].crearPregunta();
+	                retosIntermedio[i].presentarPregunta();
+	                retosIntermedio[i].analogiaPorPregunta();
+	                System.out.println("Por favor ingrese su respuesta: ");
+	                respuestasIntermedio[i] = sc.nextLine().trim();
+	             
+	                System.out.println();
+	            }
+	            break;
 
-		case "Avanzado":
-			System.out.println("Cargando el Modulo De nivel avanzado.........");
-			System.out.println("");
-			System.out.println("Temas a evaluar:Lectura de código, preguntas teóricas rápidas y lógica algorítmica compleja. ");
+	        case "Avanzado":
+	            System.out.println("Cargando el Modulo De nivel avanzado.........");
+	            System.out.println("Temas a evaluar: POO y referencias (3 retos teóricos) y lectura de código, complejidad y algoritmos (7 retos prácticos).\n");
 
-			Reto_Teorico[] retosAvanzados = {
-				new Reto_Teorico("A-01", "int x = 5; System.out.println(x++ + ++x);", "¿Qué imprime esta expresión de lectura de código?",
-					new String[]{"12", "11", "10"}, 'A', false),
-				new Reto_Teorico("A-02", "String s1 = \"EPN\"; String s2 = new String(\"EPN\");", "¿Qué evalúa 's1 == s2' frente a 's1.equals(s2)'?",
-					new String[]{"Ambos devuelven true", "== compara referencia; equals compara contenido", "s1 == s2 lanza excepción"}, 'B', false),
-				new Reto_Teorico("A-03", "for (int i = 0; i < n; i++) { for (int j = i + 1; j < n; j++) { ... } }", "¿Cuál es el orden de complejidad temporal de estos bucles anidados?",
-					new String[]{"O(n)", "O(log n)", "O(n^2)"}, 'C', false),
-				new Reto_Teorico("A-04", "Teoría rápida: encapsulamiento en POO", "¿Cuál es el beneficio principal de ocultar atributos y exponer getters/setters?",
-					new String[]{"Proteger y validar el estado interno del objeto", "Hacer que todos los métodos sean estáticos", "Evitar usar constructores en la clase"}, 'A', false),
-				new Reto_Teorico("A-05", "int[] a = {2, 4, 6}; int[] b = a; b[1] = 99;", "¿Qué valor tiene 'a[1]' tras modificar 'b[1]'?",
-					new String[]{"4", "99", "0"}, 'B', false),
-				new Reto_Teorico("A-06", "Algoritmo: buscar el segundo mayor en un arreglo sin ordenarlo", "¿Qué requiere para manejar duplicados y números negativos correctamente?",
-					new String[]{"Ordenar siempre el arreglo con un sort", "Usar solo un contador sin comparar valores", "Rastrear primero y segundo mayor con valores iniciales adecuados"}, 'C', false),
-				new Reto_Teorico("A-07", "if (condA && metodoPesado())", "¿Qué sucede si 'condA' es false en Java?",
-					new String[]{"Por cortocircuito, no evalúa metodoPesado()", "Evalúa metodoPesado() y luego ignora condA", "Genera un error de compilación"}, 'A', false),
-				new Reto_Teorico("A-08", "Teoría rápida: sobrecarga vs. sobrescritura de métodos", "¿Qué caracteriza a la sobrescritura (@Override) en herencia?",
-					new String[]{"Mismo nombre pero distintos parámetros en la misma clase", "Redefinir en una subclase un método heredado con igual firma", "Cambiar el tipo de retorno sin importar los parámetros"}, 'B', false),
-				new Reto_Teorico("A-09", "Algoritmo: detectar si un arreglo tiene elementos repetidos", "¿Cuál es la estrategia más directa si no usas estructuras extras?",
-					new String[]{"Sumar todos los elementos y dividir para n", "Invertir el arreglo en el mismo espacio", "Comparar cada elemento con los que van después usando dos bucles"}, 'C', false),
-				new Reto_Teorico("A-10", "int i = 0; while (i < 5) { if (i == 2) { i++; continue; } System.out.print(i); i++; }", "¿Cuál es la salida exacta de este código?",
-					new String[]{"0134", "01234", "013"}, 'A', false)
-			};
+	            Reto[] retosAvanzados;
+	            retosAvanzados = new Reto[] {
+	                // 3 Retos teóricos
+	                new Retos_teoricos("A-T01", "En Java, ¿cuál es la diferencia entre comparar dos objetos String con '==' y con el método equals()?", false,
+	                    new String[]{
+	                        "Ambos comparan exactamente los caracteres internos del texto",
+	                        "'==' compara si ambas referencias apuntan al mismo objeto en memoria; equals() compara el contenido",
+	                        "'==' solo funciona con números y equals() lanza excepción en cadenas"
+	                    }, "B"),
+	                new Retos_teoricos("A-T02", "¿Cuál es el beneficio principal del encapsulamiento en Programación Orientada a Objetos?", false,
+	                    new String[]{
+	                        "Proteger el estado interno de un objeto y controlar o validar el acceso a sus atributos",
+	                        "Hacer que todos los métodos de una clase sean estáticos y accesibles sin instancia",
+	                        "Evitar el uso de constructores en la jerarquía de clases"
+	                    }, "A"),
+	                new Retos_teoricos("A-T03", "En herencia, ¿qué caracteriza a la sobrescritura de métodos (@Override)?", false,
+	                    new String[]{
+	                        "Definir varios métodos con el mismo nombre pero distintos parámetros en la misma clase",
+	                        "Cambiar el tipo de retorno sin importar los parámetros recibidos",
+	                        "Redefinir en una subclase un método heredado conservando su misma firma"
+	                    }, "C"),
 
-			respuestasUsuario = new char[retosAvanzados.length];
-			for (int i = 0; i < retosAvanzados.length; i++) {
-				retosAvanzados[i].mostrarPregunta();
-				System.out.println("Tu respuesta (A, B o C): ");
-				respuestasUsuario[i] = Character.toUpperCase(sc.next().charAt(0));
-				if (sc.hasNextLine()) {
-					sc.nextLine();
-				}
-				System.out.println();
-			}
-			break;
-		}
+	                // 7 Retos prácticos
+	                new Retos_Practicos("A-P01", "Calcula y escribe la salida exacta en consola de esta expresión.", false,
+	                    "int x = 5; System.out.println(x++ + ++x);", "12"),
+	                new Retos_Practicos("A-P02", "Indica el orden de complejidad temporal asintótica (Big-O) de estos bucles anidados.", false,
+	                    "for (int i = 0; i < n; i++) { for (int j = i + 1; j < n; j++) { ... } }", "O(n^2)"),
+	                new Retos_Practicos("A-P03", "Tras modificar 'b[1]', ¿qué valor numérico almacena 'a[1]'?", false,
+	                    "int[] a = {2, 4, 6}; int[] b = a; b[1] = 99;", "99"),
+	                new Retos_Practicos("A-P04", "Completa el operador lógico de cortocircuito para no evaluar metodoPesado() si condA es false.", false,
+	                    "if (condA [COMPLETAR] metodoPesado())", "&&"),
+	                new Retos_Practicos("A-P05", "Escribe la cadena exacta impresa en consola al ejecutar este bucle.", false,
+	                    "int i = 0; while (i < 5) { if (i == 2) { i++; continue; } System.out.print(i); i++; }", "0134"),
+	                new Retos_Practicos("A-P06", "Algoritmo (sin ordenar): buscar el segundo mayor con negativos y duplicados. ¿Qué variable clave rastreas además del mayor?", false,
+	                    "Buscar primero y segundo mayor al recorrer el arreglo", "segundoMayor"),
+	                new Retos_Practicos("A-P07", "Algoritmo (sin estructuras extras): detectar repetidos comparando elementos posteriores. ¿Qué bucle usas?", false,
+	                    "Recorrer posiciones siguientes de un arreglo", "for")
+	            };
+	            String[] respuestasAvanzados = new String[retosAvanzados.length];
+
+	            for (int i = 0; i < retosAvanzados.length; i++) {
+	                retosAvanzados[i].crearPregunta();
+	                retosAvanzados[i].presentarPregunta();
+	                retosAvanzados[i].analogiaPorPregunta();
+	                System.out.println("Por favor ingrese su respuesta: ");
+	                respuestasAvanzados[i] = sc.nextLine().trim();
+	                
+	                System.out.println();
+	            }
+	            break;
+
+	        default:
+	            System.out.println("Nivel no reconocido: " + nivelEstudiante);
+	            return;
+	    }
 	}
 
-	public void retos(String nivelEstudiante) {
+	public void analogias(String nivelEstudiante) {
 
 		switch (nivelEstudiante) {
 		case "Basico":

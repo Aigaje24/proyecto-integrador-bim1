@@ -30,7 +30,7 @@ public class Estudiante {
 	    return nivelConocimiento;
 	}
 
-public String getNombre() {
+	public String getNombre() {
 		return Nombre;
 	}
 
@@ -182,13 +182,14 @@ public String getNombre() {
 	
 
 	public void mostrarPerfil() {
+		System.out.println("=============================================");
 		System.out.println("=== PERFIL DEL ESTUDIANTE ===");
         System.out.println("Nombre: " + this.Nombre);
         System.out.println("Código: " + this.codigoUnico);
         System.out.println("Semestre: " + this.semestre);
         System.out.println("Puntaje Actual: " + this.puntajeAcumulado);
         System.out.println("Nivel actual: " + this.nivelConocimiento);
-        System.out.println("=============================");
+        System.out.println("=============================================");
 		
 	}
 
